@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - Wazir One Hotel</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#000;
+color:#fff;
+}
+
+/* NAVBAR */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 20px;
+background:#000;
+border-bottom:1px solid #222;
+flex-wrap:wrap;
+}
+
+.logo{
+width:55px;
+height:55px;
+border-radius:50%;
+overflow:hidden;
+border:2px solid #f3c76b;
+}
+
+.logo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.logo-text h2{
+font-size:18px;
+}
+
+.logo-text span{
+font-size:12px;
+color:#f3c76b;
+}
+
+nav{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+nav a{
+text-decoration:none;
+padding:8px 14px;
+border-radius:20px;
+background:#111;
+color:#fff;
+transition:0.3s;
+}
+
+nav a:hover{
+background:#f3c76b;
+color:#000;
+}
+
+/* HERO */
+.hero{
+height:450px;
+background:url('images/g5.jpg') center/cover no-repeat;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+.hero h1{
+position:relative;
+z-index:1;
+color:#f3c76b;
+font-size:32px;
+}
+
+.book-btn{
+position:relative;
+z-index:1;
+margin-top:10px;
+padding:10px 20px;
+background:#25D366;
+color:#000;
+border:none;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.book-btn:hover{
+transform:scale(1.1);
+}
+
+/* GALLERY */
+.gallery{
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+overflow:hidden;
+border-radius:15px;
+box-shadow:0 0 10px rgba(255,255,255,0.1);
+
+/* Animation */
+opacity:0;
+transform:translateY(-60px);
+transition:0.5s;
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+transition:0.5s;
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #f3c76b;
+}
+
+.card img:hover{
+transform:scale(1.1);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card.hide{
+opacity:0;
+transform:translateY(60px);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+
+<div style="display:flex;align-items:center;">
+<div class="logo">
+<img src="images/lo1.jpg">
+</div>
+
+<div class="logo-text">
+<h2>Wazir One Hotel</h2>
+<span>& Restaurant Shigar Skardu</span>
+</div>
+</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="rooms.html">Rooms</a>
+<a href="facilities.html">Facilities</a>
+<a href="gallery.html">Gallery</a>
+<a href="menu.html">Menu</a>
+</nav>
+
+</header>
+
+<!-- HERO -->
+<div class="hero">
+<h1>Hotel Views</h1>
+
+<!-- WHATSAPP BOOKING BUTTON -->
+<a href="https://wa.me/923000000000?text=Hello%2C%20I%20want%20to%20book%20a%20room%20at%20your%20hotel.%20Please%20provide%20details."
+target="_blank">
+<button class="book-btn">Book on WhatsApp</button>
+</a>
+
+</div>
+
+<!-- GALLERY -->
+<div class="gallery">
+
+<div class="card"><img src="images/1.jpg" class="img1"></div>
+<div class="card"><img src="images/2.jpg"></div>
+<div class="card"><img src="images/3.jpg"></div>
+<div class="card"><img src="images/4.jpg"></div>
+<div class="card"><img src="images/5.jpg"></div>
+<div class="card"><img src="images/6.jpg"></div>
+<div class="card"><img src="images/7.jpg"></div>
+<div class="card"><img src="images/8.jpg"></div>
+
+</div>
+
+<script>
+
+const cards = document.querySelectorAll(".card");
+
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+entry.target.classList.remove("hide");
+}else{
+entry.target.classList.remove("show");
+entry.target.classList.add("hide");
+}
+
+});
+
+},{ threshold:0.2 });
+
+cards.forEach(card => observer.observe(card));
+
+</script>
+
+</body>
+</html>
